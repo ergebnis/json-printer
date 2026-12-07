@@ -107,25 +107,25 @@ final class PrinterTest extends Framework\TestCase
     }
 
     /**
-     * @return \Generator<int, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
     public static function provideInvalidNewLine(): iterable
     {
         $values = [
-            "\t",
-            " \r ",
-            " \r\n ",
-            " \n ",
-            ' ',
-            "\f",
-            "\x0b",
-            "\x85",
-            "\n\n",
-            "\r\n\n",
+            'carriage-return-line-feed-line-feed' => "\r\n\n",
+            'form-feed' => "\f",
+            'line-feed-line-feed' => "\n\n",
+            'next-line' => "\x85",
+            'space' => ' ',
+            'space-carriage-return-line-feed-space' => " \r\n ",
+            'space-carriage-return-space' => " \r ",
+            'space-line-feed-space' => " \n ",
+            'tab' => "\t",
+            'vertical-tab' => "\x0b",
         ];
 
-        foreach ($values as $value) {
-            yield [
+        foreach ($values as $key => $value) {
+            yield $key => [
                 $value,
             ];
         }
