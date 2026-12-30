@@ -76,7 +76,7 @@ which results in `$printed`:
 }
 ```
 
-:bulb: Note that this printer is only concerned with normalizing the indentation, no escaping or un-escaping occurs.
+💡 Note that this printer is only concerned with normalizing the indentation, no escaping or un-escaping occurs.
 
 ## Changelog
 
