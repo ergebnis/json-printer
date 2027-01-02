@@ -86,7 +86,10 @@ final class Printer implements PrinterInterface
             /**
              * Are we inside a quoted string literal?
              */
-            if ('"' === $character && $noEscape) {
+            if (
+                '"' === $character
+                && $noEscape
+            ) {
                 $withinStringLiteral = !$withinStringLiteral;
             }
 
@@ -131,7 +134,10 @@ final class Printer implements PrinterInterface
             if ($afterOpeningBracket) {
                 $afterOpeningBracket = false;
 
-                if ('}' === $character || ']' === $character) {
+                if (
+                    '}' === $character
+                    || ']' === $character
+                ) {
                     --$indentLevel;
 
                     $printed .= $character;
@@ -163,7 +169,10 @@ final class Printer implements PrinterInterface
             /**
              * Defer the new line after "{" and "[" until we know whether the next character closes them.
              */
-            if ('{' === $character || '[' === $character) {
+            if (
+                '{' === $character
+                || '[' === $character
+            ) {
                 ++$indentLevel;
 
                 $printed .= $character;
@@ -175,7 +184,10 @@ final class Printer implements PrinterInterface
             /**
              * Output a new line before "}" and "]" and indent it.
              */
-            if ('}' === $character || ']' === $character) {
+            if (
+                '}' === $character
+                || ']' === $character
+            ) {
                 --$indentLevel;
 
                 $printed .= $newLine . \str_repeat($indent, $indentLevel);
